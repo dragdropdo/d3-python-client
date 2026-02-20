@@ -1,4 +1,4 @@
-# D3 Python Client
+# DragDropDo SDK - Python
 
 Official Python client library for the D3 Business API. This library provides a simple and elegant interface for developers to interact with D3's file processing services.
 
@@ -15,16 +15,16 @@ Official Python client library for the D3 Business API. This library provides a 
 ## Installation
 
 ```bash
-pip install d3-python-client
+pip install dragdropdo-sdk
 ```
 
 ## Quick Start
 
 ```python
-from d3_client import D3Client, D3ClientConfig
+from dragdropdo_sdk import Dragdropdo, D3ClientConfig
 
 # Initialize the client
-client = D3Client(
+client = Dragdropdo(
     api_key="your-api-key-here",
     base_url="https://api.d3.com",  # Optional, defaults to https://api.d3.com
     timeout=30000,  # Optional, defaults to 30000ms
@@ -68,9 +68,9 @@ if supported.supported:
 
 ### Initialization
 
-#### `D3Client(config: D3ClientConfig)`
+#### `Dragdropdo(config: D3ClientConfig)`
 
-Create a new D3 client instance.
+Create a new Dragdropdo client instance.
 
 **Parameters:**
 
@@ -82,7 +82,7 @@ Create a new D3 client instance.
 **Example:**
 
 ```python
-client = D3Client(
+client = Dragdropdo(
     api_key="your-api-key",
     base_url="https://api.d3.com",
     timeout=30000,
@@ -333,11 +333,11 @@ elif status.operation_status == "failed":
 Here's a complete example showing the typical workflow:
 
 ```python
-from d3_client import D3Client, D3APIError, D3ValidationError
+from dragdropdo_sdk import Dragdropdo, D3APIError, D3ValidationError
 
 async def process_file():
     # Initialize client
-    client = D3Client(
+    client = Dragdropdo(
         api_key=os.getenv("D3_API_KEY"),
         base_url="https://api.d3.com",
     )
@@ -409,7 +409,7 @@ process_file()
 The client provides several error types for better error handling:
 
 ```python
-from d3_client import (
+from dragdropdo_sdk import (
     D3ClientError,
     D3APIError,
     D3ValidationError,

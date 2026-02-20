@@ -1,10 +1,10 @@
 """
-D3 Python Client Library
+DragDropDo SDK - Python Client Library
 
 Official Python client for the D3 Business API
 """
 
-from .client import D3Client
+from .client import Dragdropdo
 from .errors import (
     D3ClientError,
     D3APIError,
@@ -28,7 +28,7 @@ from .types import (
 )
 
 __all__ = [
-    "D3Client",
+    "Dragdropdo",
     "D3ClientError",
     "D3APIError",
     "D3ValidationError",

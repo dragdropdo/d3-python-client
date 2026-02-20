@@ -9,32 +9,32 @@ from unittest.mock import patch, MagicMock
 import pytest
 import responses
 
-from d3_client import D3Client
-from d3_client.types import (
-    D3ClientConfig,
+from dragdropdo_sdk import Dragdropdo
+from dragdropdo_sdk.types import (
+    DragdropdoConfig,
     UploadFileOptions,
     SupportedOperationOptions,
     OperationOptions,
     StatusOptions,
     PollStatusOptions,
 )
-from d3_client.errors import D3ValidationError, D3APIError, D3UploadError
+from dragdropdo_sdk.errors import D3ValidationError, D3APIError, D3UploadError
 
 API_BASE = "https://api-dev.dragdropdo.com"
 
 
-class TestD3Client:
-    """Test suite for D3Client"""
+class TestDragdropdo:
+    """Test suite for Dragdropdo"""
 
     @pytest.fixture
     def client(self):
         """Create a test client instance"""
-        config = D3ClientConfig(
+        config = DragdropdoConfig(
             api_key="test-key",
             base_url=API_BASE,
             timeout=30000
         )
-        return D3Client(config)
+        return Dragdropdo(config)
 
     @pytest.fixture
     def temp_file(self):
@@ -51,12 +51,12 @@ class TestD3Client:
         """Test client initialization validation"""
         # Test missing API key
         with pytest.raises(D3ValidationError, match="API key is required"):
-            config = D3ClientConfig(api_key="")
-            D3Client(config)
+            config = DragdropdoConfig(api_key="")
+            Dragdropdo(config)
 
         # Test valid client
-        config = D3ClientConfig(api_key="test-key")
-        client = D3Client(config)
+        config = DragdropdoConfig(api_key="test-key")
+        client = Dragdropdo(config)
         assert client is not None
         assert client.api_key == "test-key"
 

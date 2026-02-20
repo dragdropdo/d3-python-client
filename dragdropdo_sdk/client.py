@@ -33,19 +33,19 @@ from .errors import (
 )
 
 
-class D3Client:
+class Dragdropdo:
     """D3 Business API Client"""
 
     def __init__(self, config: D3ClientConfig):
         """
-        Create a new D3 Client instance
+        Create a new Dragdropdo Client instance
 
         Args:
             config: Client configuration
 
         Example:
             ```python
-            client = D3Client(
+            client = Dragdropdo(
                 api_key='your-api-key',
                 base_url='https://api-dev.dragdropdo.com',
                 timeout=30000

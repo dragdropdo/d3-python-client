@@ -1,4 +1,4 @@
-"""Setup configuration for d3-python-client"""
+"""Setup configuration for dragdropdo-sdk"""
 
 from setuptools import setup, find_packages
 
@@ -6,13 +6,13 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="d3-python-client",
+    name="dragdropdo-sdk",
     version="1.0.0",
     author="",
     description="Official Python client library for the D3 Business API",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/d3/d3-python-client",
+    url="https://github.com/dragdropdo/dragdropdo-sdk-python",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

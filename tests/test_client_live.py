@@ -9,9 +9,9 @@ import os
 import tempfile
 import pytest
 import requests
-from d3_client import D3Client
-from d3_client.types import (
-    D3ClientConfig,
+from dragdropdo_sdk import Dragdropdo
+from dragdropdo_sdk.types import (
+    DragdropdoConfig,
     UploadFileOptions,
     PollStatusOptions,
 )
@@ -25,8 +25,8 @@ RUN_LIVE = os.getenv("RUN_LIVE_TESTS") == "1"
     not (RUN_LIVE and API_KEY),
     reason="Skipping live API tests. Set RUN_LIVE_TESTS=1 and D3_API_KEY to run."
 )
-class TestD3ClientLive:
-    """Live API test suite for D3Client"""
+class TestDragdropdoLive:
+    """Live API test suite for Dragdropdo"""
 
     @pytest.fixture
     def client(self):
@@ -34,12 +34,12 @@ class TestD3ClientLive:
         if not API_KEY:
             pytest.skip("D3_API_KEY is required for live tests")
         
-        config = D3ClientConfig(
+        config = DragdropdoConfig(
             api_key=API_KEY,
             base_url=API_BASE,
             timeout=120000  # 120 seconds
         )
-        return D3Client(config)
+        return Dragdropdo(config)
 
     def test_upload_convert_poll_download(self, client):
         """Test full workflow: upload, convert, poll, download"""
