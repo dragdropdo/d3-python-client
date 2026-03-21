@@ -66,7 +66,7 @@ class TestDragdropdo:
         # Mock presigned URL request
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/upload",
+            f"{API_BASE}/api/v1/initiate-upload",
             json={
                 "data": {
                     "file_key": "file-key-123",
@@ -97,7 +97,7 @@ class TestDragdropdo:
         # Mock complete upload
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/complete-upload",
+            f"{API_BASE}/api/v1/complete-upload",
             json={
                 "data": {
                     "message": "Upload completed successfully",
@@ -128,7 +128,7 @@ class TestDragdropdo:
         # Mock create operation
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/do",
+            f"{API_BASE}/api/v1/do",
             json={"data": {"main_task_id": "task-123"}},
             status=200,
         )
@@ -136,7 +136,7 @@ class TestDragdropdo:
         # Mock status calls (queued then completed)
         responses.add(
             responses.GET,
-            f"{API_BASE}/v1/external/status/task-123",
+            f"{API_BASE}/api/v1/status/task-123",
             json={
                 "data": {
                     "operation_status": "queued",
@@ -149,7 +149,7 @@ class TestDragdropdo:
         )
         responses.add(
             responses.GET,
-            f"{API_BASE}/v1/external/status/task-123",
+            f"{API_BASE}/api/v1/status/task-123",
             json={
                 "data": {
                     "operation_status": "completed",
@@ -187,7 +187,7 @@ class TestDragdropdo:
         """Test checking supported operations"""
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/supported-operation",
+            f"{API_BASE}/api/v1/supported-operation",
             json={
                 "data": {
                     "supported": True,
@@ -210,7 +210,7 @@ class TestDragdropdo:
         """Test convert convenience method"""
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/do",
+            f"{API_BASE}/api/v1/do",
             json={"data": {"main_task_id": "task-123"}},
             status=200,
         )
@@ -231,7 +231,7 @@ class TestDragdropdo:
         """Test compress convenience method"""
         responses.add(
             responses.POST,
-            f"{API_BASE}/v1/external/do",
+            f"{API_BASE}/api/v1/do",
             json={"data": {"main_task_id": "task-456"}},
             status=200,
         )
@@ -251,7 +251,7 @@ class TestDragdropdo:
         """Test getting operation status"""
         responses.add(
             responses.GET,
-            f"{API_BASE}/v1/external/status/task-123",
+            f"{API_BASE}/api/v1/status/task-123",
             json={
                 "data": {
                     "operation_status": "completed",

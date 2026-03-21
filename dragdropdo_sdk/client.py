@@ -155,7 +155,7 @@ class Dragdropdo:
             # Step 1: Request presigned URLs
             upload_response = self._request(
                 "POST",
-                "/v1/biz/initiate-upload",
+                "/api/v1/initiate-upload",
                 json={
                     "file_name": options.file_name,
                     "size": file_size,
@@ -230,7 +230,7 @@ class Dragdropdo:
             try:
                 self._request(
                     "POST",
-                    "/v1/biz/complete-upload",
+                    "/api/v1/complete-upload",
                     json={
                         "file_key": file_key,
                         "upload_id": upload_id,
@@ -285,7 +285,7 @@ class Dragdropdo:
         try:
             response = self._request(
                 "POST",
-                "/v1/biz/supported-operation",
+                "/api/v1/supported-operation",
                 json={
                     "ext": options.ext,
                     "action": options.action,
@@ -334,7 +334,7 @@ class Dragdropdo:
         try:
             response = self._request(
                 "POST",
-                "/v1/biz/do",
+                "/api/v1/do",
                 json={
                     "action": options.action,
                     "file_keys": options.file_keys,
@@ -493,7 +493,7 @@ class Dragdropdo:
             raise D3ValidationError("main_task_id is required")
 
         try:
-            url = f"/v1/biz/status/{options.main_task_id}"
+            url = f"/api/v1/status/{options.main_task_id}"
             if options.file_task_id:
                 url += f"/{options.file_task_id}"
 
@@ -505,7 +505,7 @@ class Dragdropdo:
             files_data = [
                 FileTaskStatus(
                     file_key=f.get("file_key") or f.get("fileKey") or "",
-                    status=f.get("status", "queued"),
+                    status=f.get("status", "queued").lower(),
                     download_link=f.get("download_link") or f.get("downloadLink"),
                     error_code=f.get("error_code") or f.get("errorCode"),
                     error_message=f.get("error_message") or f.get("errorMessage"),
@@ -513,7 +513,7 @@ class Dragdropdo:
                 for f in files_data_raw
             ]
 
-            operation_status = data.get("operation_status") or data.get("operationStatus") or "queued"
+            operation_status = (data.get("operation_status") or data.get("operationStatus") or "queued").lower()
             return StatusResponse(
                 operation_status=operation_status,
                 files_data=files_data,
